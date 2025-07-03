@@ -3,7 +3,7 @@ import "./About.css";
 
 const Skills = ({ onClose }) => {
   return (
-    <div className="popup-1">
+    <div className="popup-2">
       <div className="header">
         <p className="title">skills</p>
         <p className="close" onClick={onClose}>

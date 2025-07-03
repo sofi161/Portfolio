@@ -4,6 +4,7 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
+import profileImage from "./images/profile.png";
 
 function App() {
   const [showPrev1, setShowPrev1] = useState(false);
@@ -19,27 +20,43 @@ function App() {
         // border: "2px solid black",
         display: "flex",
         alignItems: "center",
-        justifyContent: "center",
+        // justifyContent: "center",
         flexDirection: "column",
         gap: "2rem",
+        backgroundCcolor: "#f0f8ffe6"
       }}
     >
-      <div className="main-img-tab">
-        <img
-          src="https://i.redd.it/f73xtj2z71m01.png"
+      <section className="hero-section">
+        <div className="rounded-block">
+          <img
+            src={profileImage}
+            alt="Inside Sphere"
+            className="sphere-image"
+          />
+        </div>
+        <div
+          className="text"
           style={{
-            // border: "2px solid blue",
-            borderRadius: "20px",
             display: "flex",
             alignItems: "center",
+            flexDirection: "column",
             justifyContent: "center",
-            height: "100%",
-            objectFit: "cover",
-            width: "100%",
           }}
-          alt="myimg"
-        />
-      </div>
+        >
+          <p
+            style={{
+              fontSize: "4rem",
+              fontWeight: "bolder",
+              color: "rgb(80, 105, 22)",
+            }}
+          >
+            Hi, I am Sofi
+          </p>
+          <p style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
+            Developer & Graphic Designer
+          </p>
+        </div>
+      </section>
       <div className="main-nav">
         <div
           className="nav-list"
