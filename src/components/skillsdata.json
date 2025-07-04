@@ -1,0 +1,107 @@
+[
+  {
+    "skillName": "HTML",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "15.3vw",
+    "bottom": "0.2rem"
+  },
+  {
+    "skillName": "CSS",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "20.6vw",
+    "bottom": "0.2rem"
+  },
+  {
+    "skillName": "JavaScript",
+    "height": "2.5rem",
+    "width": "10vw",
+    "left": "25.9vw",
+    "bottom": "0.2rem"
+  },
+  {
+    "skillName": "React",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "10vw",
+    "bottom": "3rem"
+  },
+  {
+    "skillName": "Git/Github",
+    "height": "2.5rem",
+    "width": "10vw",
+    "left": "15.3vw",
+    "bottom": "3rem"
+  },
+  {
+    "skillName": "Bootstrap",
+    "height": "2.5rem",
+    "width": "10vw",
+    "left": "5vw",
+    "bottom": "0.2rem"
+  },
+  {
+    "skillName": "Canva",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "25.6vw",
+    "bottom": "3rem"
+  },
+  {
+    "skillName": "Figma",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "36.2vw",
+    "bottom": "0.2rem"
+  },
+  {
+    "skillName": "Adobe Illus.",
+    "height": "2.5rem",
+    "width": "12vw",
+    "left": "21.3vw",
+    "bottom": "8.6rem"
+  },
+  {
+    "skillName": "Firebase",
+    "height": "2.5rem",
+    "width": "8vw",
+    "left": "30.9vw",
+    "bottom": "3rem"
+  },
+  {
+    "skillName": "Node.js",
+    "height": "2.5rem",
+    "width": "8vw",
+    "left": "14vw",
+    "bottom": "5.8rem"
+  },
+  {
+    "skillName": "C++",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "8.7vw",
+    "bottom": "5.8rem"
+  },
+  {
+    "skillName": "Express",
+    "height": "2.5rem",
+    "width": "8vw",
+    "left": "22.3vw",
+    "bottom": "5.8rem"
+  },
+  {
+    "skillName": "MongoDB",
+    "height": "2.5rem",
+    "width": "8vw",
+    "left": "13vw",
+    "bottom": "8.6rem"
+  },
+  {
+    "skillName": "SQL",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "30.6vw",
+    "bottom": "5.8rem"
+  }
+]

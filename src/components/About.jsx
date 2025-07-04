@@ -6,7 +6,7 @@ import languageImg from "../images/language.png";
 
 const About = ({ onClose }) => {
   return (
-    <div className="popup-1">
+    <div className="popup-1 fade-in">
       <div className="header">
         <p className="title">about</p>
         <p className="close" onClick={onClose}>
