@@ -13,6 +13,7 @@ function App() {
   const [showPrev4, setShowPrev4] = useState(false);
   return (
     <div
+      className="fade-in"
       style={{
         width: "auto",
         height: "90vh",
@@ -23,7 +24,7 @@ function App() {
         // justifyContent: "center",
         flexDirection: "column",
         gap: "2rem",
-        backgroundCcolor: "#f0f8ffe6"
+        backgroundCcolor: "#f0f8ffe6",
       }}
     >
       <section className="hero-section">

@@ -1,0 +1,122 @@
+.projects-grid {
+  display: grid;
+  align-items: center;
+  align-self: center;
+  gap: 3vw;
+  justify-content: center;
+  margin-left: 4vw;
+  margin-right: 4vw;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 5vh;
+  margin-bottom: 5vh;
+}
+
+@media screen and (max-width: 1020px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 3rem;
+  }
+  .illustration-box {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+.project-card:hover .project-title,
+.project-card:hover .project-description {
+  opacity: 0;
+}
+
+.project-card {
+  position: relative;
+  width: 22rem;
+  height: 15rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: scale(1.02);
+}
+
+.project-image:hover{
+    filter: brightness(1);
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.5);
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  padding: 0.3rem 0.75rem;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.4s ease-in;
+  font-weight: 500;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+  letter-spacing: 0.3px;
+  z-index: 1;
+}
+
+.project-title {
+  top: 0;
+  flex-wrap: wrap;
+  color: #f0f8ffe6;
+  /* border-radius: 16px 16px 0 0; */
+}
+
+.project-description {
+  bottom: 0;
+   color: #f0f8ffe6;
+  /* border: 2px; */
+  /* border-radius: 0 0 16px 16px; */
+}
+
+.text {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.project-card:hover .overlay {
+  opacity: 0;
+}
+
+.illustrations {
+  height: 13rem;
+  width: 10rem;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  padding: 0.3rem;
+  border: 2px solid white;
+}
+
+.illustration-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  align-self: center;
+  gap: 3vw;
+  justify-content: center;
+  margin-left: 4vw;
+  margin-right: auto;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
