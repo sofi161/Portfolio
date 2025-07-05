@@ -50,10 +50,10 @@ function App() {
               color: "rgb(80, 105, 22)",
             }}
           >
-            Hi, I am Sofi
+            hi, i am sofi
           </p>
           <p style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-            Developer & Graphic Designer
+            developer & graphic designer
           </p>
         </div>
       </section>

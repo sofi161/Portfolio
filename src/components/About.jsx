@@ -17,8 +17,8 @@ const About = ({ onClose }) => {
         <div className="info-grid fade-in">
           <div className="grid-text">
             <p>
-              Hi! I'm <b>Sofi</b>, a passionate{" "}
-              <b>Computer Science Engineering</b> student with a knack for{" "}
+              hi! i'm <b>Sofi</b>, a passionate{" "}
+              <b>CSE</b> student with a knack for{" "}
               <b>design</b> and a drive to build impactful digital experiences.
               Whether it's <b>frontend development</b> or <b>graphics</b>, I
               love blending creativity with functionality to bring ideas to
@@ -40,12 +40,12 @@ const About = ({ onClose }) => {
                   Engineering
                 </b>
                 <br />
-                Currently pursuing, 3rd Year.
+                currently pursuing, 3rd Year.
               </li>
               <li>
-                Actively involved in tech communities like{" "}
-                <b>Google Developer Group (GDG)</b> as the Web Development and
-                Management Lead.
+                actively involved in tech communities like{" "}
+                <b>Google Developer Group (GDG)</b> as the web development and
+                management lead.
               </li>
             </ul>
           </div>
