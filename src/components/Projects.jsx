@@ -5,7 +5,7 @@ import Project from "./Project";
 import ccimage from "../images/currencyConvImg.png";
 import ssimage from "../images/ssImg.png";
 import sgimage from "../images/sakshamGlobImg.png";
-import waimage from "../images/weatherAppImg.png";
+import vpimage from "../images/velvetpour.png";
 import poster1 from "../images/poster1.png";
 import poster2 from "../images/poster2.png";
 import poster3 from "../images/poster3.png";
@@ -33,6 +33,12 @@ const Projects = ({ onClose }) => {
         </div>
         <div className="projects-grid">
           <Project
+            link="https://velvetpourcocktails.netlify.app/"
+            image={vpimage}
+            title="Velvet Pour"
+            description="A sleek, modern website with smooth scroll-based animations and interactive elements built using React, TailwindCSS, and GSAP."
+          />
+          <Project
             link="https://subway-surfers-sofi.netlify.app/"
             image={ssimage}
             title="Subway Surfers"
@@ -44,12 +50,7 @@ const Projects = ({ onClose }) => {
             title="Saksham Global"
             description="Website for one-stop Human Resource Services and Workforce Solutions "
           />
-          <Project
-            link="https://weatherappsofi.netlify.app/"
-            image={waimage}
-            title="Weather Forecast App"
-            description="Provides real-time forecasts using live API integration."
-          />
+
           <Project
             link="https://currency-converter-74.web.app/"
             image={ccimage}
