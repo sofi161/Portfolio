@@ -21,7 +21,14 @@
     "bottom": "0.2rem"
   },
   {
-    "skillName": "React",
+    "skillName": "React.js",
+    "height": "2.5rem",
+    "width": "5vw",
+    "left": "10vw",
+    "bottom": "3rem"
+  },
+  {
+    "skillName": "Next.js",
     "height": "2.5rem",
     "width": "5vw",
     "left": "10vw",
@@ -33,6 +40,13 @@
     "width": "10vw",
     "left": "15.3vw",
     "bottom": "3rem"
+  },
+  {
+    "skillName": "Tailwind",
+    "height": "2.5rem",
+    "width": "10vw",
+    "left": "5vw",
+    "bottom": "0.2rem"
   },
   {
     "skillName": "Bootstrap",

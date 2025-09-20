@@ -3,7 +3,8 @@ import "./About.css";
 import "./Projects.css";
 import Project from "./Project";
 import ccimage from "../images/currencyConvImg.png";
-import ssimage from "../images/ssImg.png";
+// import ssimage from "../images/ssImg.png";
+import moodl from "../images/moodl.jpg";
 import sgimage from "../images/sakshamGlobImg.png";
 import vpimage from "../images/velvetpour.png";
 import poster1 from "../images/poster1.png";
@@ -39,10 +40,10 @@ const Projects = ({ onClose }) => {
             description="A sleek, modern website with smooth scroll-based animations and interactive elements built using React, TailwindCSS, and GSAP."
           />
           <Project
-            link="https://subway-surfers-sofi.netlify.app/"
-            image={ssimage}
-            title="Subway Surfers"
-            description="SS-themed website that replicates the game's aesthetic in a web envt."
+            link="https://moodl-tau.vercel.app/"
+            image={moodl}
+            title="Moodl"
+            description="Create your mood record and see how you feel on every day of every year."
           />
           <Project
             link="https://saksham-global-consulting.web.app/"
