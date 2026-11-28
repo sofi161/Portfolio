@@ -1,40 +1,43 @@
-import React from "react";
-import "./About.css";
-import skills from "./skillsdata.json";
-import "./Skills.css";
+import { skills } from "../data/content";
+import Reveal from "./Reveal";
+import { Sparkle } from "./Icons";
 
-const Skills = ({ onClose }) => {
+export default function Skills() {
   return (
-    <div className="popup-2 fade-in">
-      <div className="header">
-        <p className="title">skills</p>
-        <p className="close" onClick={onClose}>
-          [X]
-        </p>
-      </div>
+    <section id="skills" className="skills section" data-theme="light" aria-labelledby="skills-title">
+      <div className="shell">
+        <div className="section-label">
+          <span className="mono">03 / Skills</span>
+          <span className="section-label__rule" />
+          <span className="mono">Things I reach for</span>
+        </div>
 
-      {/* Make this part scrollable */}
-      <div className="skills-content-scrollable">
-        <p className="skills-heading">Pixel By Pixel, Skill by Skill</p>
-        <div className="skills-wrapper">
-          {skills.map((skill, i) => (
-            <div
-              key={i}
-              className="skill-box"
-              style={{
-                height: skill.height,
-                width: skill.width,
-                left: skill.left,
-                bottom: skill.bottom,
-              }}
-            >
-              {skill.skillName}
-            </div>
+        <div className="skills__head">
+          <Reveal as="h2" id="skills-title" className="section-title">
+            The <em>toolkit.</em>
+          </Reveal>
+          <Reveal as="p" className="section-intro" delay={0.08}>
+            No percentages, no progress bars — just the tools I actually use to get things made.
+          </Reveal>
+          <Sparkle className="skills__spark" size={46} />
+        </div>
+
+        <div className="skills__grid">
+          {skills.map((group, index) => (
+            <Reveal className="skill-group" key={group.label} delay={(index % 3) * 0.07}>
+              <div className="skill-group__head">
+                <span className="mono">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{group.label}</h3>
+              </div>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Skills;
+}

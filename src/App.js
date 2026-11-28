@@ -1,105 +1,69 @@
-import { useState } from "react";
-import "./App.css";
-import About from "./components/About";
-import Projects from "./components/Projects";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { projects } from "./data/content";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import Experience from "./components/Experience";
+import Work from "./components/Work";
 import Skills from "./components/Skills";
+import Achievements from "./components/Achievements";
 import Contact from "./components/Contact";
-import profileImage from "./images/profile.png";
+import CaseStudy from "./components/CaseStudy";
+import CursorAccent from "./components/CursorAccent";
+import ResumeModal from "./components/ResumeModal";
 
-function App() {
-  const [showPrev1, setShowPrev1] = useState(false);
-  const [showPrev2, setShowPrev2] = useState(false);
-  const [showPrev3, setShowPrev3] = useState(false);
-  const [showPrev4, setShowPrev4] = useState(false);
-  return (
-    <div
-      className="fade-in"
-      style={{
-        width: "auto",
-        height: "90vh",
-        // height: "auto",
-        // border: "2px solid black",
-        display: "flex",
-        alignItems: "center",
-        // justifyContent: "center",
-        flexDirection: "column",
-        gap: "2rem",
-        backgroundCcolor: "#f0f8ffe6",
-      }}
-    >
-      <section className="hero-section">
-        <div className="rounded-block">
-          <img
-            src={profileImage}
-            alt="Inside Sphere"
-            className="sphere-image"
-          />
-        </div>
-        <div
-          className="text"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexDirection: "column",
-            justifyContent: "center",
-          }}
-        >
-          <p
-            style={{
-              fontSize: "4rem",
-              fontWeight: "bolder",
-              color: "rgb(80, 105, 22)",
-            }}
-          >
-            hi, i am sofi
-          </p>
-          <p style={{ fontSize: "2.5rem", fontWeight: "bold" }}>
-            developer & graphic designer
-          </p>
-        </div>
-      </section>
-      <div className="main-nav">
-        <div
-          className="nav-list"
-          id="about"
-          onClick={() => {
-            setShowPrev1(true);
-          }}
-        >
-          about
-        </div>
-        <div
-          className="nav-list"
-          id="projects"
-          onClick={() => setShowPrev2(true)}
-        >
-          projects
-        </div>
-        <div
-          className="nav-list"
-          id="skills"
-          onClick={() => {
-            setShowPrev3(true);
-          }}
-        >
-          skills
-        </div>
-        <div
-          className="nav-list"
-          id="contact"
-          onClick={() => {
-            setShowPrev4(true);
-          }}
-        >
-          contact
-        </div>
-      </div>
-      {showPrev1 && <About onClose={() => setShowPrev1(false)} />}
-      {showPrev2 && <Projects onClose={() => setShowPrev2(false)} />}
-      {showPrev3 && <Skills onClose={() => setShowPrev3(false)} />}
-      {showPrev4 && <Contact onClose={() => setShowPrev4(false)} />}
-    </div>
-  );
+function slugFromHash() {
+  const match = window.location.hash.match(/^#work\/([a-z0-9-]+)$/);
+  return match && projects.some((project) => project.slug === match[1]) ? match[1] : null;
 }
 
-export default App;
+export default function App() {
+  const [activeSlug, setActiveSlug] = useState(slugFromHash);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  const openCase = useCallback((slug) => {
+    setActiveSlug(slug);
+    window.history.pushState(null, "", `#work/${slug}`);
+  }, []);
+
+  const closeCase = useCallback(() => {
+    setActiveSlug(null);
+    if (window.location.hash.startsWith("#work")) {
+      window.history.pushState(null, "", "#work");
+    }
+  }, []);
+
+  const closeResume = useCallback(() => setResumeOpen(false), []);
+
+  useEffect(() => {
+    const sync = () => setActiveSlug(slugFromHash());
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+
+  const activeProject = projects.find((project) => project.slug === activeSlug);
+
+  return (
+    <>
+      <a className="skip-link" href="#home">Skip to content</a>
+      <CursorAccent />
+      <Nav onResume={() => setResumeOpen(true)} />
+      <main>
+        <Hero onResume={() => setResumeOpen(true)} />
+        <Experience />
+        <Work onOpen={openCase} />
+        <Skills />
+        <Achievements />
+        <Contact onResume={() => setResumeOpen(true)} />
+      </main>
+      <AnimatePresence>
+        {activeProject && <CaseStudy key={activeProject.slug} project={activeProject} onClose={closeCase} />}
+      </AnimatePresence>
+      {resumeOpen && <ResumeModal open={resumeOpen} onClose={closeResume} />}
+    </>
+  );
+}
