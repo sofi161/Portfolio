@@ -6,30 +6,18 @@ export default function Skills() {
   return (
     <section id="skills" className="skills section" data-theme="light" aria-labelledby="skills-title">
       <div className="shell">
-        <div className="section-label">
-          <span className="mono">03 / Skills</span>
-          <span className="section-label__rule" />
-          <span className="mono">Things I reach for</span>
-        </div>
-
         <div className="skills__head">
           <Reveal as="h2" id="skills-title" className="section-title">
-            The <em>toolkit.</em>
+            Tools / Tech
           </Reveal>
-          <Reveal as="p" className="section-intro" delay={0.08}>
-            No percentages, no progress bars — just the tools I actually use to get things made.
-          </Reveal>
-          <Sparkle className="skills__spark" size={46} />
+          <Sparkle className="skills__spark" size={38} />
         </div>
 
-        <div className="skills__grid">
+        <div className="skills__rows">
           {skills.map((group, index) => (
-            <Reveal className="skill-group" key={group.label} delay={(index % 3) * 0.07}>
-              <div className="skill-group__head">
-                <span className="mono">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{group.label}</h3>
-              </div>
-              <ul>
+            <Reveal className="skill-group" key={group.label} delay={index * 0.04}>
+              <h3 className="skill-group__label">{group.label}</h3>
+              <ul className="skill-group__items">
                 {group.items.map((item) => (
                   <li key={item}>{item}</li>
                 ))}

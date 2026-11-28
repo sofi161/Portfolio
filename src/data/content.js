@@ -11,19 +11,14 @@ export const profile = {
 };
 
 export const hero = {
-  eyebrow: "The internet is a creative place. Let's keep it that way.",
   name: ["S", "O", "F", "I"],
   surname: ["P", "A", "L"],
   tagline: "the interface and the machinery behind it.",
-  intro:
-    "Hi, I'm Sofi — a Computer Science student at DCRUST who builds full-stack products with a designer's eye. Editorial platforms, AI content pipelines, and systems that move real work forward.",
-  ticker: ["Full-stack", "Product engineering", "Interfaces", "Systems", "Web applications"],
 };
 
 export const projects = [
   {
     slug: "the-eminent-class",
-    number: "01",
     title: "The Eminent Class",
     type: "Editorial platform · Full-stack",
     summary:
@@ -61,7 +56,6 @@ export const projects = [
   },
   {
     slug: "trendflow-ai",
-    number: "02",
     title: "Trendflow AI",
     type: "AI content pipeline · Full-stack",
     summary:
@@ -104,11 +98,10 @@ export const projects = [
       "Subtitles + FFmpeg",
       "9:16 video",
     ],
-    links: [],
+    links: [{ label: "Live Demo", href: "https://trendflow-ai-alpha.vercel.app/" }],
   },
   {
     slug: "e-office",
-    number: "03",
     title: "E-Office Workflow System",
     type: "Workflow design · University systems",
     summary:
@@ -136,11 +129,10 @@ export const projects = [
     ],
     visual: "route",
     flow: ["File creation", "Document movement", "Departmental routing", "Approval"],
-    links: [],
+    links: [{ label: "Live Demo", href: "https://e-office-vert.vercel.app/login" }],
   },
   {
     slug: "bitepay",
-    number: "04",
     title: "BitePay",
     type: "Restaurant ordering · Full-stack",
     summary:
@@ -259,33 +251,23 @@ export const skills = [
 
 export const achievements = [
   {
-    number: "01",
     title: "Web Development Lead, GDG DCRUST",
     detail: "Two consecutive years leading and mentoring web projects.",
-    note: "Community",
   },
   {
-    number: "02",
     title: "1st Runner-Up, SSIH Hackathon",
     detail: "PIET · 100+ teams.",
-    note: "Hackathon",
   },
   {
-    number: "03",
     title: "3rd Runner-Up, InnovAItion",
     detail: "DA-IICT & Intuitive.ai · 1,500+ participants.",
-    note: "Hackathon",
   },
   {
-    number: "04",
     title: "Top 5 Finalist, Visual Vortex 2.0",
     detail: "GDG Rishihood & RIFT · PW-IOI.",
-    note: "Design",
   },
   {
-    number: "05",
     title: "Student Coordinator, HackRust",
     detail: "National-level hackathon logistics, participant coordination and cross-team collaboration.",
-    note: "Leadership",
   },
 ];

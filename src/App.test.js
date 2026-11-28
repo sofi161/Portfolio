@@ -23,3 +23,33 @@ test("experience no longer includes removed consulting work", () => {
   render(<App />);
   expect(screen.queryByText(/saksham global consulting/i)).not.toBeInTheDocument();
 });
+
+test("uses concise section headings without decorative filler", () => {
+  render(<App />);
+
+  ["Experience", "Selected Work", "Tools / Tech", "Achievements", "Contact"].forEach((heading) => {
+    expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
+  });
+
+  [
+    /the internet is a creative place/i,
+    /the plot so far/i,
+    /real products, real people/i,
+    /things I reach for/i,
+    /receipts & little wins/i,
+    /the last hello/i,
+    /say hi at/i,
+  ].forEach((copy) => {
+    expect(screen.queryByText(copy)).not.toBeInTheDocument();
+  });
+});
+
+test("attaches the supplied live demos to the correct projects", () => {
+  render(<App />);
+
+  const trendflow = screen.getByRole("heading", { name: "Trendflow AI" }).closest("article");
+  const eOffice = screen.getByRole("heading", { name: "E-Office Workflow System" }).closest("article");
+
+  expect(trendflow.querySelector('a[href="https://trendflow-ai-alpha.vercel.app/"]')).toHaveTextContent(/live demo/i);
+  expect(eOffice.querySelector('a[href="https://e-office-vert.vercel.app/login"]')).toHaveTextContent(/live demo/i);
+});

@@ -8,7 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { profile, hero } from "../data/content";
-import { ArrowDown, ArrowUpRight, Sparkle } from "./Icons";
+import { ArrowDown, ArrowUpRight } from "./Icons";
 import Magnetic from "./Magnetic";
 
 function HeroLetter({ char, springX, springY, index, delay }) {
@@ -41,7 +41,6 @@ export default function Hero({ onResume }) {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const nameY = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const nameOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const stickerY = useTransform(scrollYProgress, [0, 1], [0, 90]);
 
   const handlePointerMove = (event) => {
     if (reduceMotion || event.pointerType === "touch") return;
@@ -72,25 +71,7 @@ export default function Hero({ onResume }) {
         <span />
       </div>
 
-      <motion.div
-        className="hero__sticker"
-        style={reduceMotion ? { rotate: 3 } : { y: stickerY, rotate: 3 }}
-        aria-hidden="true"
-      >
-        <Sparkle size={18} />
-        <span>currently building things on the internet</span>
-      </motion.div>
-
       <div className="hero__inner shell">
-        <motion.p
-          className="hero__eyebrow mono"
-          initial={reduceMotion ? false : { opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-        >
-          <span className="hero__eyebrow-dot" /> {hero.eyebrow}
-        </motion.p>
-
         <h1 id="hero-title" className="hero__title">
           <motion.span
             className="hero__name"
@@ -130,15 +111,14 @@ export default function Hero({ onResume }) {
         </h1>
 
         <div className="hero__lower">
-          <motion.div
-            className="hero__intro"
+          <motion.p
+            className="hero__identity"
             initial={reduceMotion ? false : { opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.74, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="mono hero__identity">{profile.role}</p>
-            <p>{hero.intro}</p>
-          </motion.div>
+            {profile.role}
+          </motion.p>
 
           <motion.div
             className="hero__actions"
@@ -168,11 +148,10 @@ export default function Hero({ onResume }) {
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               LinkedIn <ArrowUpRight size={14} />
             </a>
-            <span className="mono">{profile.location}</span>
+            <span>{profile.location}</span>
           </div>
-          <a className="hero__scroll mono" href="#experience">
-            <span>Keep going</span>
-            <ArrowDown size={16} />
+          <a className="hero__scroll" href="#experience" aria-label="Scroll to experience">
+            <ArrowDown size={18} />
           </a>
         </motion.div>
       </div>

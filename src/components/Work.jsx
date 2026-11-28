@@ -7,20 +7,9 @@ export default function Work({ onOpen }) {
   return (
     <section id="work" className="work section" data-theme="dark" aria-labelledby="work-title">
       <div className="shell">
-        <div className="section-label section-label--dark">
-          <span className="mono">02 / Selected work</span>
-          <span className="section-label__rule" />
-          <span className="mono">Real products, real people</span>
-        </div>
-
-        <div className="work__head">
-          <Reveal as="h2" id="work-title" className="section-title section-title--light">
-            Selected <em>work.</em>
-          </Reveal>
-          <Reveal as="p" className="section-intro section-intro--light" delay={0.08}>
-            Things I designed, built, and shipped — from editorial platforms to AI pipelines.
-          </Reveal>
-        </div>
+        <Reveal as="h2" id="work-title" className="section-title section-title--light">
+          Selected Work
+        </Reveal>
 
         <div className="spreads">
           {projects.map((project, index) => (
@@ -31,18 +20,10 @@ export default function Work({ onOpen }) {
               delay={0.04}
             >
               <div className="spread__info">
-                <div className="spread__meta mono">
-                  <span>Project {project.number} / 04</span>
-                  <span>{project.type}</span>
-                </div>
-
                 <h3 className="spread__title">{project.title}</h3>
                 <p className="spread__summary">{project.summary}</p>
 
-                <div className="spread__stack">
-                  <span className="mono">Built with</span>
-                  <p>{project.stack.join(" · ")}</p>
-                </div>
+                <p className="spread__stack">{project.stack.join(" · ")}</p>
 
                 <div className="spread__actions">
                   <button className="button button--light" type="button" onClick={() => onOpen(project.slug)}>
@@ -58,9 +39,6 @@ export default function Work({ onOpen }) {
 
               <div className="spread__media">
                 <ProjectVisual project={project} />
-                <div className="spread__peek">
-                  <p>{project.contribution}</p>
-                </div>
               </div>
             </Reveal>
           ))}
@@ -69,7 +47,6 @@ export default function Work({ onOpen }) {
         <Reveal className="also-built">
           <div className="also-built__head">
             <h3>Also built<span className="also-built__spark"><Sparkle size={28} /></span></h3>
-            <p className="mono">Smaller things, still out in the wild</p>
           </div>
           <ul className="also-built__list">
             {otherWork.map((item) => (
@@ -78,10 +55,10 @@ export default function Work({ onOpen }) {
                   <span className="also-built__title">{item.title}</span>
                   <span className="also-built__desc">{item.description}</span>
                 </a>
-                <div className="also-built__links mono">
-                  <a href={item.href} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a>
+                <div className="also-built__links">
+                  <a href={item.href} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
                   {item.demo ? (
-                    <a href={item.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={13} /></a>
+                    <a href={item.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={14} /></a>
                   ) : null}
                 </div>
               </li>

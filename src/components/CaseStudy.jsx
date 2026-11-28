@@ -45,7 +45,6 @@ export default function CaseStudy({ project, onClose }) {
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className="case-study__bar shell">
-          <span className="mono">Case {project.number} / 04 — {project.type}</span>
           <button ref={closeRef} className="case-study__close" type="button" onClick={onClose} aria-label="Close case study">
             <Close /> <span className="mono">Close</span>
           </button>
@@ -67,11 +66,11 @@ export default function CaseStudy({ project, onClose }) {
 
           <div className="case-study__columns">
             <div>
-              <h3 className="mono">The problem</h3>
+              <h3>The problem</h3>
               <p>{project.problem}</p>
             </div>
             <div>
-              <h3 className="mono">My contribution</h3>
+              <h3>My contribution</h3>
               <p>{project.contribution}</p>
             </div>
           </div>
@@ -87,7 +86,7 @@ export default function CaseStudy({ project, onClose }) {
 
           <div className="case-study__foot">
             <div>
-              <h3 className="mono">Stack</h3>
+              <h3>Stack</h3>
               <p>{project.stack.join(" · ")}</p>
             </div>
             {project.links.length > 0 && (

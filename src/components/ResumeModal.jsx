@@ -70,18 +70,13 @@ export default function ResumeModal({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="resume-modal-title"
-        aria-describedby="resume-modal-copy"
         initial={reduceMotion ? false : { opacity: 0, y: 28, rotate: -1.5 }}
         animate={{ opacity: 1, y: 0, rotate: -1 }}
         exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, rotate: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <Sparkle className="modal__sparkle" size={42} />
-        <p className="mono modal__eyebrow">One small check</p>
         <h2 id="resume-modal-title">Are you sure you want to download my resume?</h2>
-        <p id="resume-modal-copy" className="modal__copy">
-          It's a PDF of my latest résumé — experience, projects and all the good bits.
-        </p>
         <div className="modal__actions">
           <button ref={yesRef} className="button button--solid" type="button" onClick={confirmDownload}>
             <Download size={17} /> Yes, download.

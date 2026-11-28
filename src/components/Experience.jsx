@@ -6,28 +6,14 @@ export default function Experience() {
   return (
     <section id="experience" className="experience section" aria-labelledby="experience-title">
       <div className="shell">
-        <div className="section-label">
-          <span className="mono">01 / Experience</span>
-          <span className="section-label__rule" />
-          <span className="mono">The plot so far</span>
-        </div>
-
-        <div className="experience__head">
-          <Reveal as="h2" id="experience-title" className="section-title">
-            Where I&apos;ve <em>been.</em>
-          </Reveal>
-          <Reveal as="p" className="section-intro" delay={0.08}>
-            A little bit of engineering, a little bit of design, and a lot of learning out loud.
-          </Reveal>
-        </div>
+        <Reveal as="h2" id="experience-title" className="section-title">
+          Experience
+        </Reveal>
 
         <ol className="timeline">
           {experience.map((item, index) => (
             <Reveal as="li" className="timeline__item" key={item.company} delay={index * 0.06}>
-              <div className="timeline__marker mono">
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <span className="timeline__period">{item.period}</span>
-              </div>
+              <div className="timeline__marker">{item.period}</div>
 
               <div className="timeline__body">
                 <div className="timeline__heading">
@@ -44,7 +30,7 @@ export default function Experience() {
                   ))}
                   <ul className="timeline__tags">
                     {item.tags.map((tag) => (
-                      <li key={tag} className="mono">{tag}</li>
+                      <li key={tag}>{tag}</li>
                     ))}
                   </ul>
                 </div>
@@ -56,12 +42,9 @@ export default function Experience() {
         </ol>
 
         <Reveal className="experience__foot">
-          <p>
-            Currently studying at DCRUST and building on the side.
-            <span className="mono"> {profile.education}</span>
-          </p>
+          <p>{profile.education}</p>
           <a className="text-link" href="#work">
-            See what came out of it <ArrowUpRight size={16} />
+            Selected work <ArrowUpRight size={16} />
           </a>
         </Reveal>
       </div>

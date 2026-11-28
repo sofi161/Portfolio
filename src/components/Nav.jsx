@@ -4,12 +4,12 @@ import { profile } from "../data/content";
 import { Download, MenuIcon } from "./Icons";
 
 const links = [
-  { label: "Home", href: "#home", number: "01" },
-  { label: "Experience", href: "#experience", number: "02" },
-  { label: "Work", href: "#work", number: "03" },
-  { label: "Skills", href: "#skills", number: "04" },
-  { label: "Achievements", href: "#achievements", number: "05" },
-  { label: "Contact", href: "#contact", number: "06" },
+  { label: "Home", href: "#home" },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "Skills", href: "#skills" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Nav({ onResume }) {
@@ -103,7 +103,6 @@ export default function Nav({ onResume }) {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.06 + index * 0.045, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <span className="mono">{link.number}</span>
                   {link.label}
                 </motion.a>
               ))}
@@ -117,7 +116,6 @@ export default function Nav({ onResume }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.36, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="mono">07</span>
                 Download Resume
               </motion.button>
             </nav>
